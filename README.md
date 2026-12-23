@@ -35,17 +35,27 @@ One step is one day, from day 0 to day 100.
 Each day, rockets that have finished refurbishment rejoin the ready queue. In version 2 the weather
 is also a two-state Markov chain: a Good day stays Good 80% of the time, a Bad day clears 40% of the
 time, and nothing launches on a Bad day. Otherwise, when the next launch day comes, the first rocket
-in the ready queue makes an attempt. 20% of attempts slip 1–3 days for weather; the rest succeed 90%
-of the time (the rocket goes to refurbishment) or fail (the rocket is retired).
+in the ready queue makes an attempt. 20% of attempts slip 1–3 days for weather, and the rocket stays
+first in line; the rest succeed 90% of the time (the rocket goes to refurbishment) or fail (the rocket
+is retired).
 
 Each run reports the successful and failed launches, the average ready-queue length, how busy
 refurbishment was (rockets in refurbishment ÷ fleet size), and a chi-square test of the gaps between
-successful launches against a Poisson distribution. The saved run had 11 successful launches and
-2 failures, an average of 2.36 rockets waiting, refurbishment use of 0.11, and χ² = 10.94
-(p = 0.36), so its launch gaps were consistent with a Poisson distribution.
+successful launches against a Poisson distribution. The saved run had 9 successful launches and
+3 failures, an average of 2.76 rockets waiting, refurbishment use of 0.09, and χ² = 314.3
+(p < 0.001), so its launch gaps did not fit a Poisson distribution. That verdict changes from run to
+run: over 400 runs, the gaps passed the Poisson check in about a third of them. Most runs (80%) have
+9–13 successful launches and 0–3 failures.
+
+## Changes since the class version
+
+- Fixed: when a launch slipped for weather, the rocket left the ready queue for good. It now goes
+  back to the front of the line. In the class version an average run lost about 2.8 of the 5 rockets
+  this way, and in about half of runs no rocket was left by day 100. Both cells were re-run with the
+  fix, so the saved outputs and the plot above are new.
+- The notebook as submitted is in the
+  [first commit](https://github.com/Hayd-Wong/rocket-launch-simulation/blob/19aba95/rocket_launch_simulation.ipynb).
 
 ## Limits
 
-- A weather slip takes the rocket out of the ready queue without putting it back, so delayed
-  rockets drop out of the run. That's why the ready queue in the saved run empties near the end.
 - Failed rockets aren't replaced: `PRODUCTION_TIME` (15 days) is set but not used yet.
